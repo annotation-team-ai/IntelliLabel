@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${API_PORT}:8000"
+    volumes:
+      - ./backend:/app
+      - app_data:/app/data       # Parquet + JSON label files (projects, assets, annotations)
+      - uploads_data:/app/uploads # Uploaded media files
+    env_file:
+      - .env
+    restart: always
+
+volumes:
+  app_data:      # all application data (replaces sqlite_data + labels_data)
+  uploads_data:  # uploaded media files
