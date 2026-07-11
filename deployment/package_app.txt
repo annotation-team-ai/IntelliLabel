@@ -1,0 +1,27 @@
+# Packaging IntelliLabel
+
+To package the application so anyone can download it and run it with a single click, follow these steps on a machine that has the target OS you want (e.g., use a Mac to build for Mac, Windows for Windows, etc).
+
+## 1. Build the Backend
+We use PyArmor to obfuscate the Python code, placing the scrambled source into a standalone executable via PyInstaller. Run the script for your OS:
+
+- **Windows:** run `deployment\build_backend.bat`
+- **Mac/Linux:** run `bash deployment/build_backend.sh`
+
+This script compiles the API server and moves it into `src-tauri/bin/api-server-<target_triple>` (e.g. `api-server-x86_64-pc-windows-msvc.exe`), which Tauri requires.
+
+## 2. Install Frontend Dependencies
+```bash
+cd src
+npm install
+```
+
+## 3. Package Final Application
+```bash
+npm run tauri build
+```
+
+The output standalone installer and bundles will be found inside `src-tauri/target/release/bundle/`. For Windows this is a `.msi`, for Linux it's `.AppImage` or `.deb`, for Mac it's `.app` and `.dmg`.
+
+## Code Protection Note
+The `.exe` or macOS `.app` that users launch is a Rust binary. When they open it, it extracts the bundled obfuscated `api-server` sidecar to a secure location and launches it completely detached from the command line window. The Python code cannot be trivially accessed or reverse engineered.

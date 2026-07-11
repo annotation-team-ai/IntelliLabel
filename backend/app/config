@@ -1,0 +1,12 @@
+import os
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    API_ENV: str = os.getenv("API_ENV", "development")
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./annotation_tool.db")
+    
+    class Config:
+        # Looks for .env file if running locally outside Docker
+        env_file = "../.env" 
+
+settings = Settings()

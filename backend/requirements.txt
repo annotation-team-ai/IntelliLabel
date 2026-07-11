@@ -1,0 +1,33 @@
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+
+# ── Validation ────────────────────────────────────────────────────────────────
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+
+# ── File-based Storage (replaces DB) ──────────────────────────────────────────
+pyarrow>=14.0.0      # Parquet read/write for projects, assets, annotations
+# pandas is optional but pyarrow alone is sufficient; add if needed:
+# pandas>=2.0.0
+
+# ── Image Processing ──────────────────────────────────────────────────────────
+pillow>=10.3.0
+opencv-python-headless>=4.9.0.80
+numpy>=1.26.0
+
+# ── AI / ML ───────────────────────────────────────────────────────────────────
+# torch and torchvision are installed separately (platform-specific wheels)
+# Run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# ── HTTP Client ───────────────────────────────────────────────────────────────
+httpx>=0.27.0
+
+# ── Auth & Security ───────────────────────────────────────────────────────────
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+aiofiles>=23.2.1
